@@ -1,0 +1,23 @@
+# Godot 4 cache
+.godot/
+
+# Godot imports / exports
+.import/
+export.cfg
+export_presets.cfg
+*.translation
+
+# C# build artifacts
+bin/
+obj/
+
+# Mono (если появится)
+.mono/
+data_*/
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs

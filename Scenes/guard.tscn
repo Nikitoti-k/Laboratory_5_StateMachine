@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://daip270kj7x4n"]
+
+[ext_resource type="Script" uid="uid://bsfjwpjqkukvb" path="res://Scripts/Guard/Guard.cs" id="1_dmkvq"]
+[ext_resource type="Script" uid="uid://ppe2oodj8p45" path="res://Scripts/Components/AlertComponent.cs" id="2_36pg4"]
+[ext_resource type="Script" uid="uid://dy0exykel7lju" path="res://Scripts/Components/VisionComponent.cs" id="3_1rcvf"]
+[ext_resource type="Script" uid="uid://viepgfvn5cha" path="res://Scripts/Components/MovementComponent.cs" id="4_tyyvc"]
+[ext_resource type="Script" uid="uid://cc1opwpp5u47c" path="res://Scripts/Components/StateMachine.cs" id="5_mibv0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhe0s"]
+albedo_color = Color(0.5058824, 0.9137255, 0.18431373, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_h461w"]
+material = SubResource("StandardMaterial3D_xhe0s")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lx8v4"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xhe0s"]
+radius = 1.0
+
+[node name="Guard" type="CharacterBody3D" unique_id=1315254747]
+script = ExtResource("1_dmkvq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=136400263]
+mesh = SubResource("CapsuleMesh_h461w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1395509576]
+shape = SubResource("CapsuleShape3D_lx8v4")
+
+[node name="AlertComponent" type="Node" parent="." unique_id=36869513]
+script = ExtResource("2_36pg4")
+metadata/_custom_type_script = "uid://ppe2oodj8p45"
+
+[node name="VisionComponent" type="Node" parent="." unique_id=1052313478 node_paths=PackedStringArray("Target")]
+script = ExtResource("3_1rcvf")
+Target = NodePath("")
+metadata/_custom_type_script = "uid://dy0exykel7lju"
+
+[node name="MovementComponent" type="Node" parent="." unique_id=1260184532 node_paths=PackedStringArray("PatrolPoints")]
+script = ExtResource("4_tyyvc")
+PatrolPoints = [NodePath(""), NodePath(""), NodePath("")]
+metadata/_custom_type_script = "uid://viepgfvn5cha"
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1836375185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+pixel_size = 0.035
+text = "Patrol"
+
+[node name="StateMachine" type="Node" parent="." unique_id=647160882]
+script = ExtResource("5_mibv0")
+metadata/_custom_type_script = "uid://cc1opwpp5u47c"
+
+[node name="CatchArea" type="Area3D" parent="." unique_id=22369649]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CatchArea" unique_id=258568500]
+shape = SubResource("SphereShape3D_xhe0s")
